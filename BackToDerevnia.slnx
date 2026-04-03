@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="Dreamteck.Forever.Editor.csproj" />
+  <Project Path="VehicleBehaviour.csproj" />
+  <Project Path="Dreamteck.Forever.csproj" />
+  <Project Path="Dreamteck.Splines.Editor.csproj" />
+  <Project Path="Dreamteck.Utilities.Editor.csproj" />
+  <Project Path="Dreamteck.Utilities.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Dreamteck.Splines.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>
