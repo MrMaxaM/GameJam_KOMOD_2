@@ -1,9 +1,11 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.ComponentModel;
+using VehicleBehaviour;
 
 public class CarDamageSystem : MonoBehaviour
 {
+    private WheelVehicle vehicle;
+
     [System.Serializable]
     public class DamageablePart
     {
@@ -13,6 +15,7 @@ public class CarDamageSystem : MonoBehaviour
     }
 
     public enum UpgradeType { MaxHealth, EnginePower, BoostForce, BoostDuration }
+    public enum BonusType { Health, Fuel }
 
     [System.Serializable]
     public class UpgradePart : DamageablePart // Наследуемся от базовой детали
@@ -37,6 +40,8 @@ public class CarDamageSystem : MonoBehaviour
     private List<DamageablePart> brokenSecondaryParts = new List<DamageablePart>();
     private List<DamageablePart> brokenWheelParts = new List<DamageablePart>();
 
+    private List<UpgradePart> brokenUpgradeParts = new List<UpgradePart>();
+
     [Header("Эффекты")]
     public GameObject boltPrefab; // Префаб гайки/болта
     public int boltsPerPart = 3;
@@ -44,35 +49,13 @@ public class CarDamageSystem : MonoBehaviour
     [Header("Улучшения")]
     public List<UpgradePart> potentialUpgrades; // Заполни в инспекторе (изначально скрыты)
 
-    // Метод активации (вызывается при подборе бонуса)
-    public bool ActivateUpgrade(UpgradeType type)
-    {
-        // Ищем первое неактивное улучшение этого типа
-        UpgradePart upgrade = potentialUpgrades.Find(u => u.type == type && !u.isActive);
-
-        if (upgrade != null)
-        {
-            upgrade.isActive = true;
-            upgrade.partOnCar.SetActive(true);
-            
-            // Добавляем в общий список деталей, чтобы оно могло отвалиться!
-            secondaryParts.Add(upgrade); 
-            
-            ApplyUpgradeBonus(upgrade.type, upgrade.bonusValue);
-            Debug.Log($"Активировано улучшение: {upgrade.partName}");
-
-            return true;
-        }
-
-        return false;
-    }
-
     private Rigidbody carRb;
 
     void Awake()
     {
         currentHealth = maxHealthPool;
         carRb = GetComponent<Rigidbody>();
+        vehicle = GetComponent<WheelVehicle>();
 
         // Даем фору при старте сцены
         nextDamageTime = Time.time + invulnerabilityDuration;
@@ -143,18 +126,24 @@ public class CarDamageSystem : MonoBehaviour
             SpawnBolt(part.partOnCar.transform.position);
         }
 
-        if (part is UpgradePart upgrade)
+        if (wheelParts.Contains(part) || brokenWheelParts.Contains(part)) 
+        {
+            brokenWheelParts.Add(part);
+        }
+        else if (part is UpgradePart upgrade)
         {
             RemoveUpgradeBonus(upgrade.type, upgrade.bonusValue);
             upgrade.isActive = false;
+            brokenUpgradeParts.Add(upgrade);
+        } 
+        else 
+        {
+            // Только обычные декоративные детали попадают сюда
+            brokenSecondaryParts.Add(part);
         }
 
         // 3. Отключаем оригинал и удаляем мусор через 5 секунд
         part.partOnCar.SetActive(false);
-
-        // СОХРАНЯЕМ деталь в список сломанных
-        if (wheelParts.Contains(part)) brokenWheelParts.Add(part);
-        else brokenSecondaryParts.Add(part);
 
         Destroy(debris, 5f);
     }
@@ -218,6 +207,29 @@ public class CarDamageSystem : MonoBehaviour
         return true;
     }
 
+    // Метод активации (вызывается при подборе бонуса)
+    public bool ActivateUpgrade(UpgradeType type)
+    {
+        // Ищем первое неактивное улучшение этого типа
+        UpgradePart upgrade = potentialUpgrades.Find(u => u.type == type && !u.isActive);
+
+        if (upgrade != null)
+        {
+            upgrade.isActive = true;
+            upgrade.partOnCar.SetActive(true);
+            
+            // Добавляем в общий список деталей, чтобы оно могло отвалиться!
+            secondaryParts.Add(upgrade); 
+            
+            ApplyUpgradeBonus(upgrade.type, upgrade.bonusValue);
+            Debug.Log($"Активировано улучшение: {upgrade.partName}");
+
+            return true;
+        }
+
+        return false;
+    }
+
     // Применяем бонусы к контроллеру машины
     private void ApplyUpgradeBonus(UpgradeType type, float value)
     {
@@ -228,9 +240,15 @@ public class CarDamageSystem : MonoBehaviour
                 currentHealth += value; // Сразу лечим на это значение
                 break;
             case UpgradeType.EnginePower:
-                // Здесь обращаемся к твоему контроллеру и крутим Motor Torque
+                vehicle.motorBonus += value;
                 break;
-            // Добавь остальные кейсы
+            case UpgradeType.BoostDuration:
+                vehicle.MaxBoost += value;
+                vehicle.Boost += value;
+                break;
+            case UpgradeType.BoostForce:
+                vehicle.BoostForce += value;
+                break;
         }
     }
 
@@ -243,9 +261,29 @@ public class CarDamageSystem : MonoBehaviour
                 currentHealth -= value; 
                 break;
             case UpgradeType.EnginePower:
-                // Здесь обращаемся к твоему контроллеру и крутим Motor Torque
+                vehicle.motorBonus -= value;
                 break;
-            // Добавь остальные кейсы
+            case UpgradeType.BoostDuration:
+                vehicle.MaxBoost -= value;
+                vehicle.Boost -= value;
+                break;
+            case UpgradeType.BoostForce:
+                vehicle.BoostForce -= value;
+                break;
+        }
+    }
+
+    // Моментальный бонус
+    public void InstantBonus(BonusType type, float value)
+    {
+        switch (type)
+        {
+            case BonusType.Health:
+                currentHealth = maxHealthPool; // Сразу лечим на это значение
+                break;
+            case BonusType.Fuel:
+                vehicle.Boost = vehicle.MaxBoost;
+                break;
         }
     }
 }

@@ -4,6 +4,7 @@
  * This is distributed under the MIT Licence (see LICENSE.md for details)
  */
 
+using System;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -73,6 +74,7 @@ namespace VehicleBehaviour {
          *  the longer the curve the faster it gets
          */
         [SerializeField] AnimationCurve motorTorque = new AnimationCurve(new Keyframe(0, 200), new Keyframe(50, 300), new Keyframe(200, 0));
+        public float motorBonus = 1.0f;
 
         // Differential gearing ratio
         [Range(2, 16)]
@@ -282,6 +284,8 @@ namespace VehicleBehaviour {
                 drift = GetInput(driftInput) > 0 && rb.linearVelocity.sqrMagnitude > 100;
                 // Jump
                 jumping = GetInput(jumpInput) != 0 & canJump;
+
+                handbrake = GetInput(brakeInput) > 0;
             }
 
             // Direction
@@ -310,7 +314,7 @@ namespace VehicleBehaviour {
             {
                 foreach (WheelCollider wheel in driveWheel)
                 {
-                    wheel.motorTorque = throttle * motorTorque.Evaluate(speed) * diffGearing / driveWheel.Length;
+                    wheel.motorTorque = throttle * motorTorque.Evaluate(speed) * motorBonus * diffGearing / driveWheel.Length;
                 }
             }
             else if (throttle != 0)

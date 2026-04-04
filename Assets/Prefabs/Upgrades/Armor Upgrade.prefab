@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7092656915085893550}
   - component: {fileID: 6319773320172643879}
   - component: {fileID: 119765359996002707}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Armor Upgrade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 786171635439060235}
   - component: {fileID: 611991142537552988}
   - component: {fileID: 7088169751988387976}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}

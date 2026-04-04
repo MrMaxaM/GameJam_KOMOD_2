@@ -484,8 +484,7 @@ MonoBehaviour:
     meshFilter: {fileID: 8925949777908655003}
     meshCollider: {fileID: 0}
     spriteRenderer: {fileID: 0}
-    colliders:
-    - {fileID: 2638193487439217980}
+    colliders: []
     _isRoot: 0
   bounds:
     center: {x: 0, y: 0.34305656, z: 0}
@@ -1136,11 +1135,6 @@ MeshFilter:
 --- !u!65 &2600049103328748000 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 6319773320172643879, guid: bd205d9067e7c2b449806196c8220189, type: 3}
-  m_PrefabInstance: {fileID: 8332049343655315399}
-  m_PrefabAsset: {fileID: 0}
---- !u!136 &2638193487439217980 stripped
-CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 6286422841106252539, guid: bd205d9067e7c2b449806196c8220189, type: 3}
   m_PrefabInstance: {fileID: 8332049343655315399}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6238800313624479196 stripped

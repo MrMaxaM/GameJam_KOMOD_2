@@ -150,6 +150,7 @@ Transform:
   - {fileID: 1960328244091830463}
   - {fileID: 2917629459362305584}
   - {fileID: 3997981514275165318}
+  - {fileID: 4281756286983929246}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &3563206776589082900
@@ -422,6 +423,100 @@ MonoBehaviour:
     colliders:
     - {fileID: 1530098833692555310}
     _isRoot: 0
+  - transform: {fileID: 4281756286983929246}
+    localRotation: {x: -0.003551364, y: -0.015977748, z: -0.0000567504, w: 0.99986607}
+    extrudedMesh: {fileID: 0}
+    extrusionSpriteVertices: []
+    extrusionSpriteUVs: []
+    extrusionSpriteRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    extrudedCollisionMesh: {fileID: 0}
+    _extrusionSettings:
+      meshColliderHandling: 0
+      boundsInclusion: -1
+      indexing: 0
+      applyRotation: 1
+      keepUpright: 0
+      upVector: {x: 0, y: 1, z: 0}
+      applyScale: 0
+      bendMesh: 0
+      bendSprite: 0
+      bendPolygonCollider: 0
+      applyMeshColors: 0
+    _settingsComponent: {fileID: 0}
+    overrideSettingsComponent: 0
+    meshFilter: {fileID: 0}
+    meshCollider: {fileID: 0}
+    spriteRenderer: {fileID: 0}
+    colliders:
+    - {fileID: 1408400771640364870}
+    _isRoot: 0
+  - transform: {fileID: 6745272929743305283}
+    localRotation: {x: -0.0062719174, y: -0.015118321, z: 0.17356901, w: 0.9846857}
+    extrudedMesh: {fileID: 0}
+    extrusionSpriteVertices: []
+    extrusionSpriteUVs: []
+    extrusionSpriteRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    extrudedCollisionMesh: {fileID: 0}
+    _extrusionSettings:
+      meshColliderHandling: 0
+      boundsInclusion: -1
+      indexing: 0
+      applyRotation: 1
+      keepUpright: 0
+      upVector: {x: 0, y: 1, z: 0}
+      applyScale: 0
+      bendMesh: 0
+      bendSprite: 0
+      bendPolygonCollider: 0
+      applyMeshColors: 0
+    _settingsComponent: {fileID: 0}
+    overrideSettingsComponent: 0
+    meshFilter: {fileID: 429499814289467156}
+    meshCollider: {fileID: 0}
+    spriteRenderer: {fileID: 0}
+    colliders: []
+    _isRoot: 0
+  - transform: {fileID: 82779621635717822}
+    localRotation: {x: -0.0062719174, y: -0.015118321, z: 0.17356901, w: 0.9846857}
+    extrudedMesh: {fileID: 0}
+    extrusionSpriteVertices: []
+    extrusionSpriteUVs: []
+    extrusionSpriteRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    extrudedCollisionMesh: {fileID: 0}
+    _extrusionSettings:
+      meshColliderHandling: 0
+      boundsInclusion: -1
+      indexing: 0
+      applyRotation: 1
+      keepUpright: 0
+      upVector: {x: 0, y: 1, z: 0}
+      applyScale: 0
+      bendMesh: 0
+      bendSprite: 0
+      bendPolygonCollider: 0
+      applyMeshColors: 0
+    _settingsComponent: {fileID: 0}
+    overrideSettingsComponent: 0
+    meshFilter: {fileID: 3326817054020022986}
+    meshCollider: {fileID: 0}
+    spriteRenderer: {fileID: 0}
+    colliders: []
+    _isRoot: 0
   bounds:
     center: {x: 0, y: 1, z: 0}
     extents: {x: 5, y: 3, z: 10}
@@ -437,7 +532,7 @@ MonoBehaviour:
   drawEntranceAndExit: 1
   drawBounds: 1
   drawCustomPaths: 1
-  editorChildCount: 7
+  editorChildCount: 10
 --- !u!1 &5106255241930701673
 GameObject:
   m_ObjectHideFlags: 0
@@ -998,3 +1093,98 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &5362801170488813237
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3392139902301802762}
+    m_Modifications:
+    - target: {fileID: 5010943606686936345, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_Name
+      value: Repair
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.33000004
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.29999998
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99986607
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.003551364
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.015977748
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0000567504
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -0.407
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -1.831
+      objectReference: {fileID: 0}
+    - target: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+--- !u!4 &82779621635717822 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5425264015728450571, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+  m_PrefabInstance: {fileID: 5362801170488813237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &429499814289467156 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 5735787735841046945, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+  m_PrefabInstance: {fileID: 5362801170488813237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1408400771640364870 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 6478386602489571827, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+  m_PrefabInstance: {fileID: 5362801170488813237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &3326817054020022986 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 7225820252508771455, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+  m_PrefabInstance: {fileID: 5362801170488813237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4281756286983929246 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8144660867316718379, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+  m_PrefabInstance: {fileID: 5362801170488813237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6745272929743305283 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1725013611771895030, guid: b2047afa58ea9b44a8923b9b6f460094, type: 3}
+  m_PrefabInstance: {fileID: 5362801170488813237}
+  m_PrefabAsset: {fileID: 0}
