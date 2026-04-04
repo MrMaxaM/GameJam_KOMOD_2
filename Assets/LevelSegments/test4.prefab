@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 9145214589732928934}
   m_Layer: 0
   m_Name: Plane (1)
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -150,6 +150,7 @@ Transform:
   - {fileID: 7611426134908379963}
   - {fileID: 1779228055602404886}
   - {fileID: 3997981514275165318}
+  - {fileID: 6238800313624479196}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &3563206776589082900
@@ -422,6 +423,70 @@ MonoBehaviour:
     colliders:
     - {fileID: 1530098833692555310}
     _isRoot: 0
+  - transform: {fileID: 6238800313624479196}
+    localRotation: {x: 0, y: 0.7071068, z: -0, w: 0.7071068}
+    extrudedMesh: {fileID: 0}
+    extrusionSpriteVertices: []
+    extrusionSpriteUVs: []
+    extrusionSpriteRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    extrudedCollisionMesh: {fileID: 0}
+    _extrusionSettings:
+      meshColliderHandling: 0
+      boundsInclusion: -1
+      indexing: 0
+      applyRotation: 1
+      keepUpright: 0
+      upVector: {x: 0, y: 1, z: 0}
+      applyScale: 0
+      bendMesh: 0
+      bendSprite: 0
+      bendPolygonCollider: 0
+      applyMeshColors: 0
+    _settingsComponent: {fileID: 0}
+    overrideSettingsComponent: 0
+    meshFilter: {fileID: 1030205515583584456}
+    meshCollider: {fileID: 0}
+    spriteRenderer: {fileID: 0}
+    colliders:
+    - {fileID: 2600049103328748000}
+    _isRoot: 0
+  - transform: {fileID: 8739349788061811404}
+    localRotation: {x: 0.50000006, y: 0.50000006, z: 0.50000006, w: 0.50000006}
+    extrudedMesh: {fileID: 0}
+    extrusionSpriteVertices: []
+    extrusionSpriteUVs: []
+    extrusionSpriteRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    extrudedCollisionMesh: {fileID: 0}
+    _extrusionSettings:
+      meshColliderHandling: 0
+      boundsInclusion: -1
+      indexing: 0
+      applyRotation: 1
+      keepUpright: 0
+      upVector: {x: 0, y: 1, z: 0}
+      applyScale: 0
+      bendMesh: 0
+      bendSprite: 0
+      bendPolygonCollider: 0
+      applyMeshColors: 0
+    _settingsComponent: {fileID: 0}
+    overrideSettingsComponent: 0
+    meshFilter: {fileID: 8925949777908655003}
+    meshCollider: {fileID: 0}
+    spriteRenderer: {fileID: 0}
+    colliders:
+    - {fileID: 2638193487439217980}
+    _isRoot: 0
   bounds:
     center: {x: 0, y: 0.34305656, z: 0}
     extents: {x: 5, y: 1.6569434, z: 10}
@@ -429,7 +494,7 @@ MonoBehaviour:
     min: {x: -5, y: -1.3138869, z: -10}
     size: {x: 10, y: 3.313887, z: 20}
   builders: []
-  unpacked: 1
+  unpacked: 0
   alwaysDraw: 0
   drawGeneratedSpline: 1
   drawGeneratedSamples: 1
@@ -437,7 +502,7 @@ MonoBehaviour:
   drawEntranceAndExit: 1
   drawBounds: 1
   drawCustomPaths: 1
-  editorChildCount: 6
+  editorChildCount: 9
 --- !u!1 &1459016810895346961
 GameObject:
   m_ObjectHideFlags: 0
@@ -452,7 +517,7 @@ GameObject:
   - component: {fileID: 3595795889816985672}
   m_Layer: 0
   m_Name: Cube (6)
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -676,7 +741,7 @@ GameObject:
   - component: {fileID: 3863170237228398037}
   m_Layer: 0
   m_Name: Cube (5)
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -900,7 +965,7 @@ GameObject:
   - component: {fileID: 4403734930413181420}
   m_Layer: 0
   m_Name: Cube (4)
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -998,3 +1063,98 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1001 &8332049343655315399
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3392139902301802762}
+    m_Modifications:
+    - target: {fileID: 945377569586423306, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_Name
+      value: Armor Upgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.025000002
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8000001
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.55141985
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.0804754
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+--- !u!33 &1030205515583584456 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 9074019664066772751, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+  m_PrefabInstance: {fileID: 8332049343655315399}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2600049103328748000 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 6319773320172643879, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+  m_PrefabInstance: {fileID: 8332049343655315399}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &2638193487439217980 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 6286422841106252539, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+  m_PrefabInstance: {fileID: 8332049343655315399}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6238800313624479196 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2681270631843283483, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+  m_PrefabInstance: {fileID: 8332049343655315399}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8739349788061811404 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 786171635439060235, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+  m_PrefabInstance: {fileID: 8332049343655315399}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &8925949777908655003 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 611991142537552988, guid: bd205d9067e7c2b449806196c8220189, type: 3}
+  m_PrefabInstance: {fileID: 8332049343655315399}
+  m_PrefabAsset: {fileID: 0}

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 9145214589732928934}
   m_Layer: 0
   m_Name: Plane (1)
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -424,10 +424,10 @@ MonoBehaviour:
     _isRoot: 0
   bounds:
     center: {x: 0, y: 1, z: 0}
-    extents: {x: 5, y: 2, z: 10}
-    max: {x: 5, y: 3, z: 10}
-    min: {x: -5, y: -1, z: -10}
-    size: {x: 10, y: 4, z: 20}
+    extents: {x: 5, y: 3, z: 10}
+    max: {x: 5, y: 4, z: 10}
+    min: {x: -5, y: -2, z: -10}
+    size: {x: 10, y: 6, z: 20}
   builders: []
   unpacked: 0
   alwaysDraw: 0
@@ -691,7 +691,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3, y: 0.5, z: 0}
-  m_LocalScale: {x: 2, y: 3, z: 1}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3392139902301802762}
@@ -802,7 +802,7 @@ Transform:
   m_GameObject: {fileID: 8358048205723152002}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.5, z: 0}
+  m_LocalPosition: {x: 0, y: 3.5, z: 0}
   m_LocalScale: {x: 10, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -915,7 +915,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3, y: 0.5, z: 0}
-  m_LocalScale: {x: 2, y: 3, z: 1}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3392139902301802762}
