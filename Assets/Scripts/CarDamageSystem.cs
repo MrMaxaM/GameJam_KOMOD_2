@@ -1,9 +1,11 @@
 using UnityEngine;
 using System.Collections.Generic;
 using VehicleBehaviour;
+using System.Linq;
 
 public class CarDamageSystem : MonoBehaviour
 {
+    public static CarDamageSystem Instance;
     private WheelVehicle vehicle;
 
     [System.Serializable]
@@ -22,6 +24,7 @@ public class CarDamageSystem : MonoBehaviour
     {
         public UpgradeType type;
         public float bonusValue;
+        public GameObject worldPickupPrefab;
         [HideInInspector] public bool isActive = false;
     }
 
@@ -41,6 +44,7 @@ public class CarDamageSystem : MonoBehaviour
     private List<DamageablePart> brokenWheelParts = new List<DamageablePart>();
 
     private List<UpgradePart> brokenUpgradeParts = new List<UpgradePart>();
+    public static event System.Action<UpgradePart> OnUpgradeCollected;
 
     [Header("Эффекты")]
     public GameObject boltPrefab; // Префаб гайки/болта
@@ -53,6 +57,8 @@ public class CarDamageSystem : MonoBehaviour
 
     void Awake()
     {
+        Instance = this;
+
         currentHealth = maxHealthPool;
         carRb = GetComponent<Rigidbody>();
         vehicle = GetComponent<WheelVehicle>();
@@ -220,6 +226,7 @@ public class CarDamageSystem : MonoBehaviour
             
             // Добавляем в общий список деталей, чтобы оно могло отвалиться!
             secondaryParts.Add(upgrade); 
+            OnUpgradeCollected?.Invoke(upgrade);
             
             ApplyUpgradeBonus(upgrade.type, upgrade.bonusValue);
             Debug.Log($"Активировано улучшение: {upgrade.partName}");
@@ -285,5 +292,15 @@ public class CarDamageSystem : MonoBehaviour
                 vehicle.Boost = vehicle.MaxBoost;
                 break;
         }
+    }
+
+    public UpgradePart GetRandomAvailableUpgrade()
+    {
+        // Фильтруем список: оставляем только те, которых нет в установленных
+        var available = potentialUpgrades.Where(u => !secondaryParts.Contains(u)).ToList();
+
+        if (available.Count == 0) return null; // Всё уже собрано
+        
+        return available[Random.Range(0, available.Count)];
     }
 }

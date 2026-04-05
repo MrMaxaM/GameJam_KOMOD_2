@@ -5,10 +5,15 @@ using UnityEngine.AI;
 public class BanditNavMeshAI : MonoBehaviour
 {
     public Transform playerTransform;
-    public float shootingRange = 15f;    // Дистанция, с которой он начинает палить
-    public float stopDistance = 10f;    // Ближе этого он не подходит
-    public float damagePerSecond = 5f;  // Сколько ХП отнимает в секунду
+    public float shootingRange = 15f;
+    public float stopDistance = 10f;
+    public float damagePerSecond = 5f;
     
+    [Header("Шансы и Дистанция")]
+    [Range(0f, 1f)]
+    public float hitChance = 0.4f; // 40% шанс попадания при каждом выстреле
+    public float despawnDistance = 100f; // Дистанция для удаления
+
     [Header("Настройки лошади")]
     public float maxSpeed = 12f;
     public float acceleration = 8f;
@@ -21,8 +26,6 @@ public class BanditNavMeshAI : MonoBehaviour
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-        
-        // Настраиваем агента под лошадь
         agent.speed = maxSpeed;
         agent.acceleration = acceleration;
         agent.stoppingDistance = stopDistance;
@@ -37,11 +40,16 @@ public class BanditNavMeshAI : MonoBehaviour
     {
         if (playerTransform == null) return;
 
-        // 1. Обновляем цель (едем к игроку)
-        agent.SetDestination(playerTransform.position);
-
-        // 2. Логика стрельбы
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
+
+        // Проверка на диспавн
+        if (distanceToPlayer > despawnDistance)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        agent.SetDestination(playerTransform.position);
 
         if (distanceToPlayer <= shootingRange)
         {
@@ -53,18 +61,23 @@ public class BanditNavMeshAI : MonoBehaviour
     {
         if (Time.time >= nextShotTime)
         {
-            if (playerHealth != null)
+            // Проверка шанса попадания
+            if (Random.value <= hitChance)
             {
-                // Наносим урон через твою систему
-                playerHealth.ApplyDamage(damagePerSecond);
-                
-                // Здесь можно спавнить эффект вспышки выстрела
-                Debug.Log("Бандит попал по машине!");
+                if (playerHealth != null)
+                {
+                    playerHealth.ApplyDamage(damagePerSecond);
+                    Debug.Log("Бандит попал!");
+                }
             }
+            else
+            {
+                Debug.Log("Бандит промахнулся!");
+            }
+            
             nextShotTime = Time.time + shotCooldown;
         }
         
-        // Поворачиваем лошадь лицом к игроку, даже если она стоит
         Vector3 direction = (playerTransform.position - transform.position).normalized;
         direction.y = 0;
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * 5f);
