@@ -23,7 +23,7 @@ MonoBehaviour:
       segments:
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: 87c851e23cd6a6845a5ba4262e985211, type: 3}
+        _prefab: {fileID: 4272832136884813900, guid: 11c040737c2254747ace06dbe28d87eb, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
@@ -40,25 +40,19 @@ MonoBehaviour:
       segments:
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: 87c851e23cd6a6845a5ba4262e985211, type: 3}
+        _prefab: {fileID: 515810508488732494, guid: 88a3bbd8ce349bc4fac76325f88db217, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: c619a4e778b956e4b89a915691ea8808, type: 3}
+        _prefab: {fileID: 6053101991739442067, guid: 730027104d303724db1ae71dcc382247, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: c637fbab5fe08264caa27a2a972a16fb, type: 3}
-        _segmentPool: []
-        _pool: 0
-        _poolParent: {fileID: 0}
-      - nested: 0
-        randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: 1273dce99f953b64f9b5169abc40fe8b, type: 3}
+        _prefab: {fileID: 5972572482888997290, guid: 52893b5e1e734fa48858d27054b67927, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
@@ -81,7 +75,7 @@ MonoBehaviour:
       segments:
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: 87c851e23cd6a6845a5ba4262e985211, type: 3}
+        _prefab: {fileID: 4272832136884813900, guid: 11c040737c2254747ace06dbe28d87eb, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
@@ -98,25 +92,19 @@ MonoBehaviour:
       segments:
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: 87c851e23cd6a6845a5ba4262e985211, type: 3}
+        _prefab: {fileID: 515810508488732494, guid: 88a3bbd8ce349bc4fac76325f88db217, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: c619a4e778b956e4b89a915691ea8808, type: 3}
+        _prefab: {fileID: 6053101991739442067, guid: 730027104d303724db1ae71dcc382247, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
         randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: c637fbab5fe08264caa27a2a972a16fb, type: 3}
-        _segmentPool: []
-        _pool: 0
-        _poolParent: {fileID: 0}
-      - nested: 0
-        randomPickChance: 1
-        _prefab: {fileID: 1449760733307574309, guid: 1273dce99f953b64f9b5169abc40fe8b, type: 3}
+        _prefab: {fileID: 5972572482888997290, guid: 52893b5e1e734fa48858d27054b67927, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}

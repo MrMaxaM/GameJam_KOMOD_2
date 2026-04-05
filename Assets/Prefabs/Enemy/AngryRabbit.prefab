@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &122407186252370220
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6757093522753066221}
+  m_Layer: 0
+  m_Name: Fire Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6757093522753066221
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122407186252370220}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.736, z: 0.444}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6997865172919516825}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3307737864659592992
 GameObject:
   m_ObjectHideFlags: 0
@@ -5232,6 +5263,7 @@ Transform:
   - {fileID: 7928765223174899773}
   - {fileID: 3658386352835200424}
   - {fileID: 8304664727645970155}
+  - {fileID: 6757093522753066221}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -34.516003, z: 0}
 --- !u!54 &415361271671946055
@@ -5299,10 +5331,12 @@ MonoBehaviour:
   shootingRange: 10
   stopDistance: 10
   damagePerSecond: 5
-  hitChance: 0.4
+  accuracySpread: 1
   despawnDistance: 50
   maxSpeed: 12
   acceleration: 8
+  sparkPrefab: {fileID: 0}
+  firePoint: {fileID: 0}
 --- !u!1 &8392622441715941869
 GameObject:
   m_ObjectHideFlags: 0

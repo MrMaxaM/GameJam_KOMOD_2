@@ -423,40 +423,8 @@ MonoBehaviour:
     colliders:
     - {fileID: 1530098833692555310}
     _isRoot: 0
-  - transform: {fileID: 0}
-    localRotation: {x: 0, y: 0.7071068, z: -0, w: 0.7071068}
-    extrudedMesh: {fileID: 0}
-    extrusionSpriteVertices: []
-    extrusionSpriteUVs: []
-    extrusionSpriteRect:
-      serializedVersion: 2
-      x: 0
-      y: 0
-      width: 0
-      height: 0
-    extrudedCollisionMesh: {fileID: 0}
-    _extrusionSettings:
-      meshColliderHandling: 0
-      boundsInclusion: -1
-      indexing: 0
-      applyRotation: 1
-      keepUpright: 0
-      upVector: {x: 0, y: 1, z: 0}
-      applyScale: 0
-      bendMesh: 0
-      bendSprite: 0
-      bendPolygonCollider: 0
-      applyMeshColors: 0
-    _settingsComponent: {fileID: 0}
-    overrideSettingsComponent: 0
-    meshFilter: {fileID: 0}
-    meshCollider: {fileID: 0}
-    spriteRenderer: {fileID: 0}
-    colliders:
-    - {fileID: 0}
-    _isRoot: 0
-  - transform: {fileID: 0}
-    localRotation: {x: 0.50000006, y: 0.50000006, z: 0.50000006, w: 0.50000006}
+  - transform: {fileID: 7369377342007640695}
+    localRotation: {x: 0, y: 0, z: 0, w: 1}
     extrudedMesh: {fileID: 0}
     extrusionSpriteVertices: []
     extrusionSpriteUVs: []
@@ -493,7 +461,7 @@ MonoBehaviour:
     min: {x: -5, y: -1.3138869, z: -10}
     size: {x: 10, y: 3.313887, z: 20}
   builders: []
-  unpacked: 1
+  unpacked: 0
   alwaysDraw: 0
   drawGeneratedSpline: 1
   drawGeneratedSamples: 1

@@ -13,7 +13,7 @@ using UnityEngine.Serialization;
 namespace Dreamteck.Forever
 {
     [AddComponentMenu("Dreamteck/Forever/Level Segment")]
-    [RequireComponent(typeof(Rigidbody))]
+    //[RequireComponent(typeof(Rigidbody))]
     [System.Serializable]
     public partial class LevelSegment : MonoBehaviour
     {

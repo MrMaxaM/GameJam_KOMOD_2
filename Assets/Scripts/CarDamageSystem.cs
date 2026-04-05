@@ -312,8 +312,8 @@ public class CarDamageSystem : MonoBehaviour
 
     public UpgradePart GetRandomAvailableUpgrade()
     {
-        // Фильтруем список: оставляем только те, которых нет в установленных
-        var available = potentialUpgrades.Where(u => !secondaryParts.Contains(u)).ToList();
+        // Теперь мы смотрим только на флаг активности, это надежнее
+        var available = potentialUpgrades.Where(u => !u.isActive).ToList();
 
         if (available.Count == 0) return null; // Всё уже собрано
         

@@ -14,6 +14,15 @@ public class UpgradeSpawner : MonoBehaviour
         SpawnRandomUpgrade();
     }
 
+    void Update()
+    {
+        // Если визуального объекта нет, а система уже готова — пробуем заспавнить еще раз
+        if (currentVisual == null && CarDamageSystem.Instance != null)
+        {
+            SpawnRandomUpgrade();
+        }
+    }
+
     void OnDisable()
     {
         CarDamageSystem.OnUpgradeCollected -= CheckAndRefresh;
@@ -44,10 +53,19 @@ public class UpgradeSpawner : MonoBehaviour
     // Вызывается у всех спавнеров в сцене, когда игрок что-то подобрал
     private void CheckAndRefresh(CarDamageSystem.UpgradePart collectedPart)
     {
-        // Если кто-то подобрал такой же тип, который предлагаю я — меняю его
-        if (currentData != null && currentData.type == collectedPart.type)
+        // Если собранный апгрейд — это ТОТ САМЫЙ, который мы заспавнили здесь
+        if (currentData != null && currentData == collectedPart)
         {
-            SpawnRandomUpgrade();
+            // Очищаем ссылку и выключаем этот спавнер, чтобы он больше ничего не создавал
+            currentData = null;
+            if (currentVisual != null) Destroy(currentVisual);
+            
+            this.enabled = false; // Выключаем скрипт на этом объекте
+            return;
         }
+
+        // В остальных случаях (если подобрали в другом месте), 
+        // пробуем обновить предложенный апгрейд на что-то другое
+        SpawnRandomUpgrade();
     }
 }
