@@ -49,6 +49,7 @@ public class CarDamageSystem : MonoBehaviour
     [Header("Эффекты")]
     public GameObject boltPrefab; // Префаб гайки/болта
     public int boltsPerPart = 3;
+    public ParticleSystem breakParticle;
 
     [Header("Улучшения")]
     public List<UpgradePart> potentialUpgrades; // Заполни в инспекторе (изначально скрыты)
@@ -90,19 +91,24 @@ public class CarDamageSystem : MonoBehaviour
         if (secondaryParts.Count > 0)
         {
             int index = Random.Range(0, secondaryParts.Count);
+            TalkManager.Instance.SayComment($"{secondaryParts[index].partName} отвалилась!");
             DetachPart(secondaryParts[index]);
             secondaryParts.RemoveAt(index);
         }
-        else if (wheelParts.Count > 0)
+        else if (wheelParts.Count > 2)
         {
             int index = Random.Range(0, wheelParts.Count);
+            TalkManager.Instance.SayComment($"Эй, осторожнее! Как мы без колеса?");
             DetachPart(wheelParts[index]);
             wheelParts.RemoveAt(index);
         }
-        else
+        if (wheelParts.Count <= 2) 
         {
-            Debug.Log("Машина полностью разрушена!");
-            // Здесь логика Game Over
+            GameSessionManager.Instance.TriggerGameOver();
+            breakParticle.Play();
+            TalkManager.Instance.SayComment($"Ну всё, приехали!");
+            Debug.Log("Машине П***А!");
+            return; 
         }
     }
 
@@ -194,6 +200,7 @@ public class CarDamageSystem : MonoBehaviour
         secondaryParts.Add(part); // Возвращаем в список тех, что могут снова отвалиться
         brokenSecondaryParts.RemoveAt(index);
         
+        TalkManager.Instance.SayComment($"О, {part.partName}!");
         Debug.Log($"Отремонтировано: {part.partName}");
         return true;
     }
@@ -209,6 +216,7 @@ public class CarDamageSystem : MonoBehaviour
         wheelParts.Add(part);
         brokenWheelParts.RemoveAt(index);
 
+        TalkManager.Instance.SayComment("Фух, теперь мы с колесом!");
         Debug.Log("Колесо заменено!");
         return true;
     }
@@ -245,16 +253,20 @@ public class CarDamageSystem : MonoBehaviour
             case UpgradeType.MaxHealth:
                 maxHealthPool += value;
                 currentHealth += value; // Сразу лечим на это значение
+                TalkManager.Instance.SayComment($"Супер, немного прочности не помешает");
                 break;
             case UpgradeType.EnginePower:
                 vehicle.motorBonus += value;
+                TalkManager.Instance.SayComment($"Теперь это корыто полетит как птица!");
                 break;
             case UpgradeType.BoostDuration:
                 vehicle.MaxBoost += value;
                 vehicle.Boost += value;
+                TalkManager.Instance.SayComment($"Бак побольше - супер!");
                 break;
             case UpgradeType.BoostForce:
                 vehicle.BoostForce += value;
+                TalkManager.Instance.SayComment($"Ого, похоже на ракетный двигатель!");
                 break;
         }
     }
@@ -266,16 +278,20 @@ public class CarDamageSystem : MonoBehaviour
             case UpgradeType.MaxHealth:
                 maxHealthPool -= value;
                 currentHealth -= value; 
+                TalkManager.Instance.SayComment($"Чёрт, теперь она развалится ещё быстрее!");
                 break;
             case UpgradeType.EnginePower:
                 vehicle.motorBonus -= value;
+                TalkManager.Instance.SayComment($"Ну вот, теперь будем как черепахи...");
                 break;
             case UpgradeType.BoostDuration:
                 vehicle.MaxBoost -= value;
                 vehicle.Boost -= value;
+                TalkManager.Instance.SayComment($"Эй, большой бак отвалился!");
                 break;
             case UpgradeType.BoostForce:
                 vehicle.BoostForce -= value;
+                TalkManager.Instance.SayComment($"Блин, тот сперускоритель отлетел!");
                 break;
         }
     }

@@ -27,31 +27,50 @@ MonoBehaviour:
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
+      customPathGenerator: {fileID: 11400000, guid: c748b3d3b41fed3499e6a5bef7538147, type: 2}
+      spawnCount: 1
+      type: 0
+      randomizer: {fileID: 11400000, guid: fb600be43607d7e47822c78754644d57, type: 2}
+      customShuffle: {fileID: 0}
+      preventRepeat: 1
+    - enabled: 1
+      name: Sequence
+      isCustom: 0
+      customSequence: {fileID: 0}
+      segments:
       - nested: 0
-        randomPickChance: 0
+        randomPickChance: 1
+        _prefab: {fileID: 1449760733307574309, guid: 87c851e23cd6a6845a5ba4262e985211, type: 3}
+        _segmentPool: []
+        _pool: 0
+        _poolParent: {fileID: 0}
+      - nested: 0
+        randomPickChance: 1
         _prefab: {fileID: 1449760733307574309, guid: c619a4e778b956e4b89a915691ea8808, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
-        randomPickChance: 0
+        randomPickChance: 1
         _prefab: {fileID: 1449760733307574309, guid: c637fbab5fe08264caa27a2a972a16fb, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
-        randomPickChance: 0.5066667
+        randomPickChance: 1
         _prefab: {fileID: 1449760733307574309, guid: 1273dce99f953b64f9b5169abc40fe8b, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
-      customPathGenerator: {fileID: 11400000, guid: c748b3d3b41fed3499e6a5bef7538147, type: 2}
-      spawnCount: 1
+      customPathGenerator: {fileID: 0}
+      spawnCount: 0
       type: 1
       randomizer: {fileID: 11400000, guid: fb600be43607d7e47822c78754644d57, type: 2}
       customShuffle: {fileID: 0}
       preventRepeat: 1
     sequencePositions:
+    - parent: -1
+      segmentIndex: -1
     - parent: -1
       segmentIndex: -1
     allSequences:
@@ -66,26 +85,43 @@ MonoBehaviour:
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
+      customPathGenerator: {fileID: 11400000, guid: c748b3d3b41fed3499e6a5bef7538147, type: 2}
+      spawnCount: 1
+      type: 0
+      randomizer: {fileID: 11400000, guid: fb600be43607d7e47822c78754644d57, type: 2}
+      customShuffle: {fileID: 0}
+      preventRepeat: 1
+    - enabled: 1
+      name: Sequence
+      isCustom: 0
+      customSequence: {fileID: 0}
+      segments:
       - nested: 0
-        randomPickChance: 0
+        randomPickChance: 1
+        _prefab: {fileID: 1449760733307574309, guid: 87c851e23cd6a6845a5ba4262e985211, type: 3}
+        _segmentPool: []
+        _pool: 0
+        _poolParent: {fileID: 0}
+      - nested: 0
+        randomPickChance: 1
         _prefab: {fileID: 1449760733307574309, guid: c619a4e778b956e4b89a915691ea8808, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
-        randomPickChance: 0
+        randomPickChance: 1
         _prefab: {fileID: 1449760733307574309, guid: c637fbab5fe08264caa27a2a972a16fb, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
       - nested: 0
-        randomPickChance: 0.5066667
+        randomPickChance: 1
         _prefab: {fileID: 1449760733307574309, guid: 1273dce99f953b64f9b5169abc40fe8b, type: 3}
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
-      customPathGenerator: {fileID: 11400000, guid: c748b3d3b41fed3499e6a5bef7538147, type: 2}
-      spawnCount: 1
+      customPathGenerator: {fileID: 0}
+      spawnCount: 0
       type: 1
       randomizer: {fileID: 11400000, guid: fb600be43607d7e47822c78754644d57, type: 2}
       customShuffle: {fileID: 0}

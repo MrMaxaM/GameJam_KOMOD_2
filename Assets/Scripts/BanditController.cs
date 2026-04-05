@@ -63,6 +63,7 @@ public class BanditController : MonoBehaviour
             if (UnityEngine.AI.NavMesh.SamplePosition(spawnPos, out hit, 10f, UnityEngine.AI.NavMesh.AllAreas))
             {
                 GameObject bandit = Instantiate(banditPrefab, hit.position, Quaternion.identity);
+                TalkManager.Instance.SayComment("Сзади! Газ в пол!");
                 
                 // Настраиваем бандита
                 BanditNavMeshAI ai = bandit.GetComponent<BanditNavMeshAI>();
