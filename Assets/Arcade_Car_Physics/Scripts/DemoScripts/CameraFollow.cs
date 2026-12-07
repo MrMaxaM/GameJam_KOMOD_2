@@ -34,39 +34,14 @@ namespace VehicleBehaviour.Utils {
 
 		// Speedometer
 		[SerializeField] Text speedometer = null;
+		[SerializeField] string goalSpeed = "200";
 
 		// We use a rigidbody to prevent the camera from going in walls but it means sometime it can get stuck
 		Rigidbody rb;
 		Rigidbody targetRb;
 
-		WheelVehicle vehicle;
-
 		void Start () {
 			rb = GetComponent<Rigidbody>();
-		}
-
-		// Select target from targets list using it's index
-		public void SetTargetIndex(int i) {
-			WheelVehicle v;
-
-			foreach(Transform t in targets)
-			{
-				v = t != null ? t.GetComponent<WheelVehicle>() : null;
-				if (v != null)
-				{
-					v.IsPlayer = false;
-					v.Handbrake = true;
-				}
-			}
-
-			target = targets[i % targets.Length];
-
-			vehicle = target != null ? target.GetComponent<WheelVehicle>() : null;
-			if (vehicle != null)
-			{
-				vehicle.IsPlayer = true;
-				vehicle.Handbrake = false;
-			}
 		}
 
 		void FixedUpdate() {
@@ -83,19 +58,6 @@ namespace VehicleBehaviour.Utils {
 			// Look at the target
 			transform.LookAt(target);
 
-			// 2. СТАБИЛЬНОЕ ОГРАНИЧЕНИЕ
-			// Получаем текущий угол по Y в диапазоне (-180, 180)
-			float currentY = transform.eulerAngles.y;
-			if (currentY > 270) currentY -= 360;
-
-			// Ограничиваем угол (например, разрешаем смотреть только "вперед" в секторе 180 градусов)
-			// 0 здесь — это направление "вперед" по глобальной оси Z. 
-			// Если твоя трасса идет вдоль X, добавь смещение (например, -90 и 90).
-			float clampedY = Mathf.Clamp(currentY, 0f, 180f);
-
-			// Применяем обратно
-			transform.rotation = Quaternion.Euler(transform.eulerAngles.x, clampedY, transform.eulerAngles.z);
-
 			// Keep the camera above the target y position
 			if (tPos.y < target.position.y) {
 				tPos.y = target.position.y;
@@ -109,22 +71,6 @@ namespace VehicleBehaviour.Utils {
 			if (transform.position.y < 0.5f) {
 				transform.position = new Vector3(transform.position.x , 0.5f, transform.position.z);
 			}
-
-			// Update speedometer
-			if (speedometer != null && vehicle != null)
-			{
-				StringBuilder sb = new StringBuilder();
-				sb.Append("Speed:");
-				sb.Append(((int) (vehicle.Speed)).ToString());
-				sb.Append(" Kph");
-
-				speedometer.text = sb.ToString();
-			}
-			else if (speedometer != null && speedometer.text != "")
-			{
-				speedometer.text = "";
-			}
-			
 		}
 	}
 }

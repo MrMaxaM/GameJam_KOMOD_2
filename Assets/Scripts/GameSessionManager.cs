@@ -20,15 +20,19 @@ public class GameSessionManager : MonoBehaviour
 
     private bool isEnding = false;
 
-    void Awake() => Instance = this;
+    void Awake()
+    {
+       Instance = this;
+        Time.timeScale = 1f; 
+    }
 
     void Update()
     {
         // Ручной рестарт
-        if (Input.GetKeyDown(KeyCode.R)) Invoke(nameof(RestartLevel), 1f);;
+        if (Input.GetKeyDown(KeyCode.R)) RestartLevel();
 
         // Проверка скорости для победы
-        if (!isEnding && vehicle.Speed > winSpeedThreshold * 0.85)
+        if (!isEnding && vehicle.Speed > winSpeedThreshold * 0.8)
         {
             TalkManager.Instance.SayComment($"Давай, поднажми ещё немного!");
         }
@@ -57,6 +61,11 @@ public class GameSessionManager : MonoBehaviour
         TumbleweedTransition.Instance.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    public void BackToMenu()
+    {
+        TumbleweedTransition.Instance.LoadScene("Menu");
+    }
+
     IEnumerator WinSequence()
     {
         TalkManager.Instance.ShowFinale();
@@ -77,7 +86,7 @@ public class GameSessionManager : MonoBehaviour
 
         mainCamera.Follow = false;
         // 3. Финальный эффект (вспышка)
-        if (winVFX != null) Instantiate(winVFX, vehicle.transform.position + new Vector3(0f, 0f, 2f), Quaternion.identity, vehicle.transform);
+        if (winVFX != null) Instantiate(winVFX, vehicle.transform.position + new Vector3(5f, 2f, 0f), Quaternion.identity, vehicle.transform);
 
         while (elapsed < duration)
         {

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7911351894741276736}
   - component: {fileID: 2969273721178985103}
   - component: {fileID: 1482427661383865872}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FL_Wheel (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

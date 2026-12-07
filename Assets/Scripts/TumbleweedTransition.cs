@@ -10,6 +10,7 @@ public class TumbleweedTransition : MonoBehaviour
     [Header("Ссылки")]
     public RectTransform tumbleweed; 
     public Image fadeImage; // Перетащи сюда черную панель
+    private Canvas canvas;
 
     [Header("Настройки")]
     public float rollSpeed = 800f;   
@@ -25,10 +26,17 @@ public class TumbleweedTransition : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            screenWidth = Screen.width;
             
-            // Исходное состояние
-            tumbleweed.anchoredPosition = new Vector2(screenWidth, 0);
+            // ВАЖНО: берем ширину из RectTransform канваса, а не из Screen.width
+            RectTransform canvasRect = GetComponent<RectTransform>();
+            screenWidth = canvasRect.rect.width; 
+            
+            canvas = GetComponent<Canvas>();
+            
+            // Смещаем куст чуть дальше ширины, чтобы он точно спрятался (запас +10%)
+            tumbleweed.anchoredPosition = new Vector2(screenWidth * 1f, 0); 
+            ResetState();
+            
             Color c = fadeImage.color;
             c.a = 0;
             fadeImage.color = c;
@@ -37,6 +45,13 @@ public class TumbleweedTransition : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    void ResetState()
+    {
+        tumbleweed.anchoredPosition = new Vector2(screenWidth * 1f, 0);
+        SetFadeAlpha(0);
+        canvas.sortingOrder = 0;
     }
 
     public void LoadScene(string sceneName)
@@ -48,46 +63,47 @@ public class TumbleweedTransition : MonoBehaviour
     IEnumerator TransitionSequence(string sceneName)
     {
         isTransitioning = true;
+        canvas.sortingOrder = 10;
 
-        // --- ЧАСТЬ 1: Катимся к центру и одновременно затемняем ---
+        float duration = 1.0f; // Время, за которое куст докатится до центра
         float elapsed = 0;
-        while (tumbleweed.anchoredPosition.x > 0)
+        Vector2 startPos = new Vector2(screenWidth * 1f, 0);
+
+        // --- К центру ---
+        while (elapsed < duration)
         {
-            MoveTumbleweed(-rollSpeed * Time.deltaTime);
+            elapsed += Time.unscaledDeltaTime; // Используем unscaled для работы в паузе
+            float t = elapsed / duration;
             
-            // Плавное затемнение по мере приближения к центру
-            elapsed += Time.deltaTime;
-            SetFadeAlpha(Mathf.Lerp(0, 1, elapsed / (screenWidth / (rollSpeed)))); 
+            tumbleweed.anchoredPosition = Vector2.Lerp(startPos, Vector2.zero, t);
+            tumbleweed.Rotate(0, 0, rotationSpeed * Time.unscaledDeltaTime);
+            SetFadeAlpha(t);
             yield return null;
         }
-        
-        tumbleweed.anchoredPosition = Vector2.zero;
-        SetFadeAlpha(1); // Гарантируем полную темноту
 
-        // --- ЧАСТЬ 2: Загрузка ---
+        // --- Загрузка ---
         AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
         while (!asyncLoad.isDone)
         {
+            tumbleweed.Rotate(0, 0, rotationSpeed * Time.unscaledDeltaTime);
             yield return null;
         }
 
-        // Небольшая пауза в темноте, чтобы игрок выдохнул
-        yield return new WaitForSeconds(0.2f);
-
-        // --- ЧАСТЬ 3: Катимся влево и высветляем ---
+        // --- Укатываемся влево ---
         elapsed = 0;
-        while (tumbleweed.anchoredPosition.x > -screenWidth)
+        Vector2 endPos = new Vector2(-screenWidth * 1f, 0);
+        while (elapsed < duration)
         {
-            MoveTumbleweed(-rollSpeed * Time.deltaTime);
+            elapsed += Time.unscaledDeltaTime;
+            float t = elapsed / duration;
             
-            elapsed += Time.deltaTime;
-            SetFadeAlpha(Mathf.Lerp(1, 0, elapsed / (screenWidth / (rollSpeed * 2))));
+            tumbleweed.anchoredPosition = Vector2.Lerp(Vector2.zero, endPos, t);
+            tumbleweed.Rotate(0, 0, rotationSpeed * Time.unscaledDeltaTime);
+            SetFadeAlpha(1 - t);
             yield return null;
         }
 
-        // Сброс для следующего раза
-        tumbleweed.anchoredPosition = new Vector2(screenWidth, 0);
-        SetFadeAlpha(0);
+        ResetState();
         isTransitioning = false;
     }
 
@@ -102,5 +118,16 @@ public class TumbleweedTransition : MonoBehaviour
     {
         tumbleweed.anchoredPosition += new Vector2(deltaX, 0);
         tumbleweed.Rotate(0, 0, -deltaX * (rotationSpeed / rollSpeed));
+    }
+
+    public void QuitGame()
+    {
+        Debug.Log("Выход из игры..."); // Чтобы видеть работу в консоли Unity
+        Application.Quit();
+
+        // Если тестируешь в самом редакторе Unity, эта строка остановит игру
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #endif
     }
 }

@@ -72,6 +72,8 @@ public class BanditController : MonoBehaviour
                 activeBandits.Add(bandit);
             }
         }
+
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.horseSound);
     }
 
     void Update()

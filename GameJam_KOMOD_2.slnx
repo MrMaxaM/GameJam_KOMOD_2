@@ -6,6 +6,5 @@
   <Project Path="Dreamteck.Utilities.Editor.csproj" />
   <Project Path="Dreamteck.Utilities.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Dreamteck.Splines.csproj" />
 </Solution>

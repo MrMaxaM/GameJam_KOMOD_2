@@ -583,6 +583,7 @@ MonoBehaviour:
   lerpPositionMultiplier: 4
   lerpRotationMultiplier: 6
   speedometer: {fileID: 0}
+  goalSpeed: 200
 --- !u!54 &850974665
 Rigidbody:
   m_ObjectHideFlags: 0

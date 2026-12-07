@@ -56,7 +56,7 @@ MonoBehaviour:
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
-      customPathGenerator: {fileID: 0}
+      customPathGenerator: {fileID: 11400000, guid: c748b3d3b41fed3499e6a5bef7538147, type: 2}
       spawnCount: 0
       type: 1
       randomizer: {fileID: 11400000, guid: fb600be43607d7e47822c78754644d57, type: 2}
@@ -108,7 +108,7 @@ MonoBehaviour:
         _segmentPool: []
         _pool: 0
         _poolParent: {fileID: 0}
-      customPathGenerator: {fileID: 0}
+      customPathGenerator: {fileID: 11400000, guid: c748b3d3b41fed3499e6a5bef7538147, type: 2}
       spawnCount: 0
       type: 1
       randomizer: {fileID: 11400000, guid: fb600be43607d7e47822c78754644d57, type: 2}

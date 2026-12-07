@@ -29,8 +29,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000005338508, y: 0.7071068, z: -0.7071067, w: 0.000000053385072}
   m_LocalPosition: {x: -0, y: 1, z: -59.751022}
-  m_LocalScale: {x: -100, y: -142.73222, z: -82.268486}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: -200, y: -285.46445, z: -164.53697}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

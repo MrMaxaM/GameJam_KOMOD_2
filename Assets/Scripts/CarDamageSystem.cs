@@ -183,6 +183,7 @@ public class CarDamageSystem : MonoBehaviour
         
         if (collisionSpeed > 8f) // Порог, чтобы не ломаться при парковке
         {
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.crashSound);
             float damage = Mathf.Min(collisionSpeed * 2f, maxHealthPool);
             ApplyDamage(damage);
         }
@@ -191,6 +192,7 @@ public class CarDamageSystem : MonoBehaviour
     // МЕТОДЫ ДЛЯ РЕМОНТА
     public bool RepairSecondary()
     {
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.repairSound);
         if (brokenSecondaryParts.Count == 0) return false;
 
         int index = Random.Range(0, brokenSecondaryParts.Count);
@@ -207,6 +209,7 @@ public class CarDamageSystem : MonoBehaviour
 
     public bool RepairWheel()
     {
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.repairSound);
         if (brokenWheelParts.Count == 0) return false;
 
         int index = Random.Range(0, brokenWheelParts.Count);
@@ -224,6 +227,7 @@ public class CarDamageSystem : MonoBehaviour
     // Метод активации (вызывается при подборе бонуса)
     public bool ActivateUpgrade(UpgradeType type)
     {
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.repairSound);
         // Ищем первое неактивное улучшение этого типа
         UpgradePart upgrade = potentialUpgrades.Find(u => u.type == type && !u.isActive);
 

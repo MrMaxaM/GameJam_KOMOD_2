@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,9 +9,9 @@ public class BanditNavMeshAI : MonoBehaviour
     public float shootingRange = 15f;
     public float stopDistance = 10f;
     public float damagePerSecond = 5f;
+    public float shotCooldown = 3f;
     
     [Header("Шансы и Дистанция")]
-    [Range(0f, 1f)]
     public float accuracySpread = 2f; // Радиус разброса (чем выше, тем чаще мажет)
     public float despawnDistance = 100f; // Дистанция для удаления
 
@@ -20,16 +21,23 @@ public class BanditNavMeshAI : MonoBehaviour
 
     [Header("Эффекты")]
     public GameObject sparkPrefab; // Префаб искр (Particle System)
+    public GameObject smokePrefab; 
+    public GameObject tracerPrefab;
     public Transform firePoint;    // Точка, откуда вылетает пуля (например, дуло ружья)
+
     [Header("Анимации")]
     public Animator horseAnimator;
     public Animator cowboyAnimator;
     // Коэффициент, чтобы подогнать скорость анимации под визуальный шаг
     public float animSpeedMultiplier = 1f;
 
+    [Header("Смерть")]
+    public GameObject deathsmokePrefab; // Префаб дыма
+    public float deathRotationAngle = 90f; // Угол падения
+    private bool isDead = false;
+
     private NavMeshAgent agent;
     private CarDamageSystem playerHealth;
-    public float shotCooldown = 3f;
     private float nextShotTime;
 
     void Start()
@@ -37,7 +45,6 @@ public class BanditNavMeshAI : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         agent.speed = maxSpeed;
         agent.acceleration = acceleration;
-        agent.stoppingDistance = stopDistance;
 
         if (playerTransform != null)
         {
@@ -47,7 +54,7 @@ public class BanditNavMeshAI : MonoBehaviour
 
     void Update()
     {
-        if (playerTransform == null) return;
+        if (playerTransform == null || isDead) return;
 
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
@@ -70,7 +77,21 @@ public class BanditNavMeshAI : MonoBehaviour
         if (horseAnimator != null) horseAnimator.SetFloat("Speed", normalizedSpeed);
         if (cowboyAnimator != null) cowboyAnimator.SetFloat("Speed", normalizedSpeed);
 
-        agent.SetDestination(playerTransform.position);
+        // 1. Находим вектор от игрока к бандиту
+        Vector3 directionFromPlayer = (transform.position - playerTransform.position).normalized;
+
+        // 2. Рассчитываем целевую точку на окружности
+        // Мы берем позицию игрока и прибавляем к ней направление, умноженное на дистанцию остановки
+        Vector3 targetOrbitPosition = playerTransform.position + directionFromPlayer * stopDistance;
+
+        // 3. Чтобы точка не висела в воздухе, если игрок подпрыгнул, или не ушла под землю
+        targetOrbitPosition.y = playerTransform.position.y; 
+
+        // 4. Отправляем агента к этой точке
+        if (agent.enabled)
+        {
+            agent.SetDestination(targetOrbitPosition);
+        }
 
         if (distanceToPlayer <= shootingRange)
         {
@@ -83,45 +104,50 @@ public class BanditNavMeshAI : MonoBehaviour
         if (Time.time >= nextShotTime)
         {
             Vector3 shootOrigin = (firePoint != null) ? firePoint.position : transform.position + Vector3.up;
-            
-            // 1. Берем точку на машине и добавляем к ней случайное смещение
             Vector3 randomOffset = Random.insideUnitSphere * accuracySpread;
             Vector3 targetPos = (playerTransform.position + Vector3.up * 0.5f) + randomOffset;
-            
             Vector3 direction = (targetPos - shootOrigin).normalized;
 
             RaycastHit hit;
-            // 2. Пускаем луч в сторону этой "кривой" цели
+            Vector3 endPoint;
+
             if (Physics.Raycast(shootOrigin, direction, out hit, shootingRange))
             {
-                // Проверяем, попали ли в машину
+                endPoint = hit.point; // Линия до места попадания
+                
+                // Логика урона (оставляем твою)
                 if (hit.transform.root == playerTransform.root) 
                 {
-                    if (playerHealth != null)
-                    {
-                        playerHealth.ApplyDamage(damagePerSecond);
-                        SpawnSparks(hit.point, hit.normal);
-                        Debug.Log("Бандит попал!");
-                    }
-                }
-                else 
-                {
-                    // Если попали во что-то другое — всё равно спавним искры (например, на камне или дороге)
+                    playerHealth.ApplyDamage(damagePerSecond);
+                            if (smokePrefab != null)
+                            {
+                                GameObject smoke = Instantiate(smokePrefab, shootOrigin, Quaternion.LookRotation(-hit.normal));
+                                Destroy(smoke, 2f);
+                            }
                     SpawnSparks(hit.point, hit.normal);
-                    Debug.Log("Бандит промахнулся и попал в " + hit.transform.name);
                 }
             }
             else 
             {
-                // Если луч вообще никуда не попал (улетел в небо)
-                Debug.Log("Бандит выстрелил в молоко!");
+                endPoint = shootOrigin + (direction * shootingRange); // Линия "в молоко"
             }
+
+            // --- СПАВН СЛЕДА ---
+            SpawnTracer(shootOrigin, endPoint);
             
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.gunShotSound);
             nextShotTime = Time.time + shotCooldown;
         }
-        
-        // Поворот к игроку остается прежним
         LookAtPlayer();
+    }
+
+    void SpawnTracer(Vector3 start, Vector3 end)
+    {
+        if (tracerPrefab != null)
+        {
+            GameObject t = Instantiate(tracerPrefab);
+            t.GetComponent<BulletTracer>().Setup(start, end);
+        }
     }
 
     // Вынес спавн искр в отдельный метод для чистоты кода
@@ -140,5 +166,74 @@ public class BanditNavMeshAI : MonoBehaviour
         Vector3 lookDir = (playerTransform.position - transform.position).normalized;
         lookDir.y = 0;
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(lookDir), Time.deltaTime * 5f);
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        // Если врезались в игрока и мы еще живы
+        if (!isDead && collision.gameObject.CompareTag("Player"))
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        isDead = true;
+        
+        // 1. Отключаем ИИ и навигацию, чтобы бандит перестал ехать
+        if (agent != null) agent.enabled = false;
+        
+        // 2. Делаем "Красный засвет" (как в Minecraft)
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+        foreach (Renderer r in renderers)
+        {
+            // В URP основной цвет обычно называется _BaseColor
+            if (r.material.HasProperty("_BaseColor"))
+            {
+                r.material.SetColor("_BaseColor", Color.red);
+            }
+            else
+            {
+                r.material.color = Color.red;
+            }
+        }
+
+        // 3. Падение на бок
+        StartCoroutine(SmoothDeathAnimation());
+
+        // 4. Спавним дым
+        if (smokePrefab != null)
+        {
+            GameObject smoke = Instantiate(smokePrefab, transform.position + Vector3.up, Quaternion.identity);
+            Destroy(smoke, 2f); // Удаляем партиклы через пару секунд
+        }
+
+        // 5. Звук смерти (если есть)
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.cowboyDeathSound);
+
+        // 6. Удаляем бандита из мира через короткую паузу
+        Destroy(gameObject, 0.5f);
+    }
+
+
+    IEnumerator SmoothDeathAnimation()
+    {
+        Quaternion startRotation = transform.localRotation;
+        // Целевой поворот: текущий + 90 градусов по локальной оси Z (или X, смотря как настроена модель)
+        Quaternion endRotation = startRotation * Quaternion.Euler(0, 0, deathRotationAngle);
+        
+        float elapsed = 0;
+        float duration = 0.5f; // Время падения в секундах
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float percent = elapsed / duration;
+            
+            // Использу Lerp для плавного перехода между углами
+            transform.localRotation = Quaternion.Lerp(startRotation, endRotation, percent);
+            yield return null;
+        }
     }
 }

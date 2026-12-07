@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6805270995931121223}
   - component: {fileID: 2727258124667167677}
   - component: {fileID: 4926043370219514090}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: RearBumper (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
