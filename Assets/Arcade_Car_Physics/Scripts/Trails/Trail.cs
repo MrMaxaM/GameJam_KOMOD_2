@@ -32,7 +32,7 @@ namespace VehicleBehaviour.Trails
 		private LinkedList<Vector3> verts = new LinkedList<Vector3>();
 		private LinkedList<Vector2> uvs = new LinkedList<Vector2>();
 		private LinkedList<int> tris = new LinkedList<int>();
-		private LinkedList<Color> cols = new LinkedList<Color>();
+		private readonly List<Color> cols = new List<Color>();
 
 		//Check if the trail is still being generated, and if it has completely faded
 		private bool finished = false;
@@ -105,18 +105,18 @@ namespace VehicleBehaviour.Trails
 						//Fades out the newest vertices if soft source edges is set to true
 						if (softSource) {
 							if (cols.Count >= 4) {
-								cols.Last.Value = Color.white;
-								cols.Last.Previous.Value = Color.white;
+								cols[cols.Count - 1] = Color.white;
+								cols[cols.Count - 2] = Color.white;
 							}
-							cols.AddLast (Color.clear);
-							cols.AddLast (Color.clear);
+							cols.Add(Color.clear);
+							cols.Add(Color.clear);
 						} else { //Sets the first vertices to fade out, but leaves the rest solid
 							if (cols.Count >= 2) {
-								cols.AddLast (Color.white);
-								cols.AddLast (Color.white);
+								cols.Add(Color.white);
+								cols.Add(Color.white);
 							} else {
-								cols.AddLast (Color.clear);
-								cols.AddLast (Color.clear);
+								cols.Add(Color.clear);
+								cols.Add(Color.clear);
 							}
 						}
 
@@ -152,29 +152,26 @@ namespace VehicleBehaviour.Trails
 				}
 			}
 			//The next section updates the colours in the mesh
-			int i = cols.Count;
+			int colorCount = cols.Count;
 
 			//If we have no vertices, don't bother trying to update
-			if(i == 0)
+			if(colorCount == 0)
 				return;
 
 			//This is for checking if the trail has completely faded or not
 			bool alive = false;
 
-			//Essentially a foreach loop over the colours, but allowing editing to each node as it goes
-			LinkedListNode<Color> d = cols.First;
-			do
+			for (int index = 0; index < colorCount; index++)
 			{
-				if(d.Value.a > 0)
+				Color color = cols[index];
+				if(color.a > 0)
 				{
-					Color t = d.Value;
 					alive = true;
 					//Decrease the alpha value, to 0 if it would be decreased to negative
-					t.a -= Mathf.Min(Time.deltaTime/decay,t.a);
-					d.Value = t;
+					color.a -= Mathf.Min(Time.deltaTime/decay,color.a);
+					cols[index] = color;
 				}
-				d = d.Next;
-			}while(d != null);
+			}
 
 			//Trail should be removed if it is not emitting and has faded out
 			if(!alive && finished)
@@ -182,12 +179,9 @@ namespace VehicleBehaviour.Trails
 			else
 			{
 				//Doesn't set the colours if the number of vertices doesn't match up for whatever reason
-				if(i != mesh.vertices.Length)
+				if(colorCount != mesh.vertexCount)
 					return;
-				//Copy the colours to an array and build the mesh colours
-				Color[] cs = new Color[i];
-				cols.CopyTo(cs,0);
-				mesh.colors = cs;
+				mesh.SetColors(cols);
 			}
 		}
 	}
