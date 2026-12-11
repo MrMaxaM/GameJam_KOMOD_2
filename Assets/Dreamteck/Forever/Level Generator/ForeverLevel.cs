@@ -160,6 +160,11 @@
 
         public LevelSegment InstantiateSegment()
         {
+            return InstantiateSegment(null);
+        }
+
+        internal LevelSegment InstantiateSegment(LevelSegment sceneInstance)
+        {
             SegmentSequence sequence = GetSequence();
             if (sequence == null)
             {
@@ -172,6 +177,12 @@
                 _lastSequence = sequence;
             }
             SegmentDefinition definition = sequence.Next();
+            if (sceneInstance != null)
+            {
+                sceneInstance.Initialize(definition);
+                return sceneInstance;
+            }
+
             return definition.Instantiate();
         }
 

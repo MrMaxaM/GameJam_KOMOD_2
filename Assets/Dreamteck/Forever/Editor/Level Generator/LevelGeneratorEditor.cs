@@ -62,6 +62,7 @@ namespace Dreamteck.Forever.Editor
             EditorGUI.BeginChangeCheck();
             Undo.RecordObject(gen, "Edit Level Generator");
             EditorGUILayout.PropertyField(buildOnAwake);
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("_sceneStartObject"));
             EditorGUILayout.PropertyField(loadTimeout);
             EditorGUILayout.PropertyField(multithreaded);
             EditorGUILayout.PropertyField(useUnloadUnusedAssets);

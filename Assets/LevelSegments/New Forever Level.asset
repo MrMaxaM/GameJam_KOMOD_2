@@ -16,7 +16,7 @@ MonoBehaviour:
   _pathGenerator: {fileID: 11400000, guid: c748b3d3b41fed3499e6a5bef7538147, type: 2}
   _sequenceCollection:
     sequences:
-    - enabled: 1
+    - enabled: 0
       name: Sequence
       isCustom: 0
       customSequence: {fileID: 0}
@@ -68,7 +68,7 @@ MonoBehaviour:
     - parent: -1
       segmentIndex: -1
     allSequences:
-    - enabled: 1
+    - enabled: 0
       name: Sequence
       isCustom: 0
       customSequence: {fileID: 0}

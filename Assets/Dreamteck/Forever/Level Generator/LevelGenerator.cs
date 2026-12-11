@@ -22,6 +22,9 @@ namespace Dreamteck.Forever
         [SerializeField] private float _loadTimeout = 10f;
         [SerializeField] private int _maxSegments = 10;
         [SerializeField] private bool _buildOnAwake = true;
+        [Tooltip("Optional inactive scene instance of the first segment in the starting sequence.")]
+        [SerializeField] private GameObject _sceneStartObject;
+        private bool _sceneStartConsumed;
         [SerializeField] private bool _multithreaded = true;
         [Tooltip("If enabled, Forever will call Resources.UnloadUnusedAssets after unloading a level")]
         [SerializeField] private bool _useUnloadUnusedAssets = false;
@@ -989,7 +992,16 @@ namespace Dreamteck.Forever
             }
             else
             {
-                segment = currentLevel.InstantiateSegment();
+                if (segmentIndex == 0 && !_sceneStartConsumed && _sceneStartObject != null &&
+                    _sceneStartObject.TryGetComponent<LevelSegment>(out LevelSegment sceneStart))
+                {
+                    _sceneStartConsumed = true;
+                    segment = currentLevel.InstantiateSegment(sceneStart);
+                }
+                else
+                {
+                    segment = currentLevel.InstantiateSegment();
+                }
             }
 
             yield return InitializeSegmentRoutine(segment);

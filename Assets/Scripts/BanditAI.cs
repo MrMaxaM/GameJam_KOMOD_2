@@ -5,6 +5,15 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class BanditNavMeshAI : MonoBehaviour
 {
+    internal event System.Action<BanditNavMeshAI> Removed;
+    internal BanditController EffectOwner { get; set; }
+    private static readonly int SpeedParameter = Animator.StringToHash("Speed");
+
+    private void OnDestroy()
+    {
+        Removed?.Invoke(this);
+    }
+
     public Transform playerTransform;
     public float shootingRange = 15f;
     public float stopDistance = 10f;
@@ -74,8 +83,8 @@ public class BanditNavMeshAI : MonoBehaviour
         float normalizedSpeed = (currentSpeed / maxSpeed) * animSpeedMultiplier;
 
         // Передаем значение в оба аниматора
-        if (horseAnimator != null) horseAnimator.SetFloat("Speed", normalizedSpeed);
-        if (cowboyAnimator != null) cowboyAnimator.SetFloat("Speed", normalizedSpeed);
+        if (horseAnimator != null) horseAnimator.SetFloat(SpeedParameter, normalizedSpeed);
+        if (cowboyAnimator != null) cowboyAnimator.SetFloat(SpeedParameter, normalizedSpeed);
 
         // 1. Находим вектор от игрока к бандиту
         Vector3 directionFromPlayer = (transform.position - playerTransform.position).normalized;
@@ -119,12 +128,8 @@ public class BanditNavMeshAI : MonoBehaviour
                 if (hit.transform.root == playerTransform.root) 
                 {
                     playerHealth.ApplyDamage(damagePerSecond);
-                            if (smokePrefab != null)
-                            {
-                                GameObject smoke = Instantiate(smokePrefab, shootOrigin, Quaternion.LookRotation(-hit.normal));
-                                Destroy(smoke, 2f);
-                            }
-                    SpawnSparks(hit.point, hit.normal);
+                    SpawnImpactEffect(smokePrefab, shootOrigin, Quaternion.LookRotation(-hit.normal), 2f);
+                    SpawnImpactEffect(sparkPrefab, hit.point, Quaternion.LookRotation(hit.normal), 1f);
                 }
             }
             else 
@@ -145,19 +150,23 @@ public class BanditNavMeshAI : MonoBehaviour
     {
         if (tracerPrefab != null)
         {
+            if (EffectOwner != null)
+            {
+                EffectOwner.SpawnTracer(tracerPrefab, start, end);
+                return;
+            }
+
             GameObject t = Instantiate(tracerPrefab);
             t.GetComponent<BulletTracer>().Setup(start, end);
         }
     }
 
-    // Вынес спавн искр в отдельный метод для чистоты кода
-    void SpawnSparks(Vector3 point, Vector3 normal)
+    private void SpawnImpactEffect(GameObject prefab, Vector3 position, Quaternion rotation, float lifetime)
     {
-        if (sparkPrefab != null)
-        {
-            GameObject sparks = Instantiate(sparkPrefab, point, Quaternion.LookRotation(normal));
-            Destroy(sparks, 1f);
-        }
+        if (prefab == null) return;
+        if (EffectOwner != null && EffectOwner.TrySpawnParticles(prefab, position, rotation, lifetime)) return;
+
+        Destroy(Instantiate(prefab, position, rotation), lifetime);
     }
         
     void LookAtPlayer()
@@ -203,14 +212,10 @@ public class BanditNavMeshAI : MonoBehaviour
         StartCoroutine(SmoothDeathAnimation());
 
         // 4. Спавним дым
-        if (smokePrefab != null)
-        {
-            GameObject smoke = Instantiate(smokePrefab, transform.position + Vector3.up, Quaternion.identity);
-            Destroy(smoke, 2f); // Удаляем партиклы через пару секунд
-        }
+        SpawnImpactEffect(smokePrefab, transform.position + Vector3.up, Quaternion.identity, 2f);
 
         // 5. Звук смерти (если есть)
-        SoundManager.Instance.PlaySFX(SoundManager.Instance.cowboyDeathSound);
+        SoundManager.Instance.PlayCowboyDeath();
 
         // 6. Удаляем бандита из мира через короткую паузу
         Destroy(gameObject, 0.5f);
